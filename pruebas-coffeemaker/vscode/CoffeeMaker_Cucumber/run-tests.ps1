@@ -15,7 +15,7 @@
 # que ya tengas configurado).
 #
 # Si tu JDK 8 esta instalado en otra ruta, cambia la siguiente linea:
-$jdk8 = "C:\Program Files\Eclipse Adoptium\jdk-8.0.502.7-hotspot"
+$jdk8 = "C:\Program Files\Eclipse Adoptium\jdk-8.0.504.1-hotspot"
 
 if (-not (Test-Path $jdk8)) {
     Write-Host "No se encontro un JDK 8 en: $jdk8" -ForegroundColor Red
