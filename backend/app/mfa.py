@@ -179,10 +179,11 @@ def enviar_codigo(usuario: dict) -> bool:
         f"Hola {nombre},\n\nTu código de verificación de {EMISOR} es: {codigo}\n\n"
         f"Vence en {_CODIGO_MINUTOS} minutos y sirve una sola vez. Si no intentaste ingresar, "
         "cambia tu contraseña.",
-        f"<p>Hola {html.escape(nombre)},</p><p>Tu código de verificación de <strong>{EMISOR}</strong> es:</p>"
-        f'<p style="font-size:28px;font-weight:700;letter-spacing:6px">{codigo}</p>'
-        f"<p>Vence en {_CODIGO_MINUTOS} minutos y sirve una sola vez. Si no intentaste ingresar, "
-        "cambia tu contraseña.</p>",
+        correo.titulo("Tu código de verificación")
+        + correo.parrafo(f"Hola {html.escape(nombre)},")
+        + correo.parrafo(f"Tu código de verificación de <strong>{EMISOR}</strong> es:")
+        + correo.codigo(codigo, _CODIGO_MINUTOS)
+        + correo.aviso("Si no intentaste ingresar, cambia tu contraseña."),
     )
     return True
 
@@ -252,11 +253,12 @@ def enviar_codigo_recuperacion(usuario: dict) -> str:
         f"Hola {nombre},\n\nPediste entrar a {EMISOR} sin tu app autenticadora. Tu código es: {codigo}\n\n"
         f"Vence en {_REC_MINUTOS} minutos y sirve una sola vez. Después tendrás que configurar "
         f"una app autenticadora nueva.\n\n{aviso}",
-        f"<p>Hola {html.escape(nombre)},</p><p>Pediste entrar a <strong>{EMISOR}</strong> sin tu app "
-        "autenticadora. Tu código es:</p>"
-        f'<p style="font-size:28px;font-weight:700;letter-spacing:6px">{codigo}</p>'
-        f"<p>Vence en {_REC_MINUTOS} minutos y sirve una sola vez. Después tendrás que configurar una "
-        f"app autenticadora nueva.</p><p>{aviso}</p>",
+        correo.titulo("Recupera el acceso a tu cuenta")
+        + correo.parrafo(f"Hola {html.escape(nombre)},")
+        + correo.parrafo(f"Pediste entrar a <strong>{EMISOR}</strong> sin tu app autenticadora. Tu código es:")
+        + correo.codigo(codigo, _REC_MINUTOS)
+        + correo.parrafo("Después tendrás que configurar una app autenticadora nueva.")
+        + correo.aviso(aviso),
     )
     return "enviado"
 
