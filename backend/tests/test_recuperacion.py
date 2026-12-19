@@ -237,4 +237,5 @@ def test_remitente_y_correo_con_el_nombre_visible(monkeypatch):
     assert real.enviar("usuario@ejemplo.com", "Ana Pérez", "Asunto", "texto", "<p>hola</p>")
     assert enviado["sender"] == {"email": "remitente@ejemplo.com", "name": "Gestor de casos de prueba QA"}
     assert "Gestor de casos de prueba QA</span>" in enviado["htmlContent"]
-    assert "Correo automático de Gestor de casos de prueba QA" in enviado["htmlContent"]
+    assert "Correo automático de" in enviado["htmlContent"]
+    assert ">Gestor de casos de prueba QA</a>" in enviado["htmlContent"]
