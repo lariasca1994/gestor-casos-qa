@@ -28,8 +28,10 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
 
 
-@app.on_event("startup")
-def al_arrancar() -> None:
+def inicializar_base() -> None:
+    """Verifica MongoDB y asegura los indices. Corre una sola vez por proceso:
+    al arrancar uvicorn (evento startup) o al importar el handler de Lambda
+    (arranque en frio). Nunca en cada peticion."""
     # Si MongoDB no responde al arrancar, la app arranca igual: las peticiones
     # muestran la pantalla de mantenimiento en vez de un 502 de la plataforma.
     try:
@@ -38,6 +40,11 @@ def al_arrancar() -> None:
         print("[GestorQA] Conexion a MongoDB verificada, indices listos.")
     except (ServerSelectionTimeoutError, ConnectionFailure) as error:
         print(f"[GestorQA] MongoDB no disponible al arrancar: {type(error).__name__}")
+
+
+@app.on_event("startup")
+def al_arrancar() -> None:
+    inicializar_base()
 
 
 @app.exception_handler(ServerSelectionTimeoutError)
